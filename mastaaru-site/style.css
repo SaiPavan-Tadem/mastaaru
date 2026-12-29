@@ -51,6 +51,7 @@ header .brand{font-family:"Archivo Black",Impact,sans-serif;text-transform:upper
 .who:hover .li{background:var(--text);color:var(--white)}
 .home h1{font-size:clamp(30px,2.9vw,46px);font-weight:600;line-height:1.2;margin:10px 0 16px}
 .home .photo{--d:clamp(200px,min(calc(var(--title)*4.4),calc(100vh - var(--title) - 232px)),440px);width:var(--d);height:var(--d);max-height:none;aspect-ratio:auto;border-radius:50%;border:5px solid var(--white);overflow:hidden;margin-bottom:20px}
+.home .photo img{width:100%;height:100%;object-fit:cover;object-position:center top;display:block}
 @media(prefers-reduced-motion:no-preference){
 .js .home .brand span{transition:color .2s .5s}
 .js .home:not(:has(section.in)) .brand span{color:var(--text)}
