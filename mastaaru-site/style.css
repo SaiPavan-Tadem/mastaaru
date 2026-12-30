@@ -74,3 +74,13 @@ main p{margin-bottom:20px}
 .post p{margin:0}
 main h2{font-size:26px;margin:36px 0 8px}.post h2{margin-top:0}
 footer{padding:28px 24px;text-align:center;background:#F8F6F1}
+
+/* compact blog pages */
+header:has(+main){height:64px}
+main{max-width:800px;padding:20px 24px 36px}
+main h1{font-size:clamp(28px,3.2vw,38px);margin:4px 0 14px}
+main h2{font-size:22px;margin:22px 0 6px}
+main p{max-width:none;margin-bottom:12px;line-height:1.5}
+main ul{margin:6px 0 12px}main li{padding:2px 0}
+.post{padding:14px 0}.post h2{margin:0 0 2px}.post p{margin:0}
+main+footer{padding:16px 24px}
