@@ -1,0 +1,699 @@
+CV 1
+Name: Anil Desai
+Job: Shop manager
+Years of experience: 5
+Work: Ran a clothing shop with a team of eight.
+Skills: Excel, Sales
+---
+CV 2
+Name: Chetan Pillai
+Job: Nurse
+Years of experience: 1
+Work: Cared for patients on a busy hospital ward.
+Skills: Patient care, Record keeping
+---
+CV 3
+Name: Rahul Ghosh
+Job: Data analyst
+Years of experience: 2
+Work: Built weekly sales reports in Python for an online shop.
+Skills: Python, SQL, Excel
+---
+CV 4
+Name: Divya Nair
+Job: Web developer
+Years of experience: 9
+Work: Built and fixed websites for small companies.
+Skills: JavaScript, HTML, CSS
+---
+CV 5
+Name: Kavya Nair
+Job: School teacher
+Years of experience: 8
+Work: Taught maths to classes of forty students.
+Skills: Teaching, Planning
+---
+CV 6
+Name: Lokesh Kulkarni
+Job: Bank cashier
+Years of experience: 9
+Work: Served customers at a bank counter and balanced cash daily.
+Skills: Cash handling, Excel
+---
+CV 7
+Name: Yamini Menon
+Job: Test engineer
+Years of experience: 1
+Work: Wrote Python tests for a travel booking app.
+Skills: Python, Testing
+---
+CV 8
+Name: Jatin Reddy
+Job: Accountant
+Years of experience: 2
+Work: Prepared monthly accounts and tax papers for a factory.
+Skills: Accounting, Excel
+---
+CV 9
+Name: Gauri Iyer
+Job: Graphic designer
+Years of experience: 8
+Work: Designed posters and packaging for food brands.
+Skills: Drawing, Photo editing
+---
+CV 10
+Name: Nisha Thomas
+Job: Delivery planner
+Years of experience: 6
+Work: Planned daily routes for thirty delivery vans.
+Skills: Planning, Excel
+---
+CV 11
+Name: Isha Thomas
+Job: Backend developer
+Years of experience: 10
+Work: Built the booking service for a hotel group in Java.
+Skills: Java, SQL
+---
+CV 12
+Name: Asha Kapoor
+Job: Reporting analyst
+Years of experience: 5
+Work: Built Python reports for a bank’s loan team.
+Skills: Python, SQL, Excel
+---
+CV 13
+Name: Esha Desai
+Job: Customer support lead
+Years of experience: 9
+Work: Led a phone support team for a telecom company.
+Skills: Communication, Training
+---
+CV 14
+Name: Anil Kulkarni
+Job: Shop manager
+Years of experience: 10
+Work: Ran a clothing shop with a team of eight.
+Skills: Excel, Sales
+---
+CV 15
+Name: Omkar Fernandes
+Job: Nurse
+Years of experience: 9
+Work: Cared for patients on a busy hospital ward.
+Skills: Patient care, Record keeping
+---
+CV 16
+Name: Kavya Chopra
+Job: Data analyst
+Years of experience: 4
+Work: Built weekly sales reports in Python for an online shop.
+Skills: Python, SQL, Excel
+---
+CV 17
+Name: Rahul Iyer
+Job: Web developer
+Years of experience: 12
+Work: Built and fixed websites for small companies.
+Skills: JavaScript, HTML, CSS
+---
+CV 18
+Name: Esha Pillai
+Job: School teacher
+Years of experience: 5
+Work: Taught maths to classes of forty students.
+Skills: Teaching, Planning
+---
+CV 19
+Name: Sneha Iyer
+Job: Bank cashier
+Years of experience: 8
+Work: Served customers at a bank counter and balanced cash daily.
+Skills: Cash handling, Excel
+---
+CV 20
+Name: Anil Verma
+Job: Test engineer
+Years of experience: 9
+Work: Wrote Python tests for a travel booking app.
+Skills: Python, Testing
+---
+CV 21
+Name: Rahul Bose
+Job: Accountant
+Years of experience: 9
+Work: Prepared monthly accounts and tax papers for a factory.
+Skills: Accounting, Excel
+---
+CV 22
+Name: Tarun Kulkarni
+Job: Graphic designer
+Years of experience: 8
+Work: Designed posters and packaging for food brands.
+Skills: Drawing, Photo editing
+---
+CV 23
+Name: Sneha Pillai
+Job: Delivery planner
+Years of experience: 9
+Work: Planned daily routes for thirty delivery vans.
+Skills: Planning, Excel
+---
+CV 24
+Name: Uma Menon
+Job: Backend developer
+Years of experience: 4
+Work: Built the booking service for a hotel group in Java.
+Skills: Java, SQL
+---
+CV 25
+Name: Wasim Menon
+Job: Customer support lead
+Years of experience: 12
+Work: Led a phone support team for a telecom company.
+Skills: Communication, Training
+---
+CV 26
+Name: Anil Ghosh
+Job: Shop manager
+Years of experience: 9
+Work: Ran a clothing shop with a team of eight.
+Skills: Excel, Sales
+---
+CV 27
+Name: Lokesh Ghosh
+Job: Nurse
+Years of experience: 5
+Work: Cared for patients on a busy hospital ward.
+Skills: Patient care, Record keeping
+---
+CV 28
+Name: Tarun Bose
+Job: Data analyst
+Years of experience: 9
+Work: Built weekly sales reports in Python for an online shop.
+Skills: Python, SQL, Excel
+---
+CV 29
+Name: Harish Fernandes
+Job: Web developer
+Years of experience: 4
+Work: Built and fixed websites for small companies.
+Skills: JavaScript, HTML, CSS
+---
+CV 30
+Name: Wasim Reddy
+Job: School teacher
+Years of experience: 8
+Work: Taught maths to classes of forty students.
+Skills: Teaching, Planning
+---
+CV 31
+Name: Aditi Verma
+Job: Bank cashier
+Years of experience: 3
+Work: Served customers at a bank counter and balanced cash daily.
+Skills: Cash handling, Excel
+---
+CV 32
+Name: Gauri Menon
+Job: Test engineer
+Years of experience: 7
+Work: Wrote Python tests for a travel booking app.
+Skills: Python, Testing
+---
+CV 33
+Name: Sneha Fernandes
+Job: Accountant
+Years of experience: 2
+Work: Prepared monthly accounts and tax papers for a factory.
+Skills: Accounting, Excel
+---
+CV 34
+Name: Yamini Kulkarni
+Job: Graphic designer
+Years of experience: 7
+Work: Designed posters and packaging for food brands.
+Skills: Drawing, Photo editing
+---
+CV 35
+Name: Farhan Bose
+Job: Delivery planner
+Years of experience: 8
+Work: Planned daily routes for thirty delivery vans.
+Skills: Planning, Excel
+---
+CV 36
+Name: Tarun Verma
+Job: Backend developer
+Years of experience: 6
+Work: Built the booking service for a hotel group in Java.
+Skills: Java, SQL
+---
+CV 37
+Name: Chetan Ghosh
+Job: Customer support lead
+Years of experience: 2
+Work: Led a phone support team for a telecom company.
+Skills: Communication, Training
+---
+CV 38
+Name: Harish Thomas
+Job: Shop manager
+Years of experience: 11
+Work: Ran a clothing shop with a team of eight.
+Skills: Excel, Sales
+---
+CV 39
+Name: Aditi Reddy
+Job: Nurse
+Years of experience: 4
+Work: Cared for patients on a busy hospital ward.
+Skills: Patient care, Record keeping
+---
+CV 40
+Name: Nisha Joshi
+Job: Data analyst
+Years of experience: 7
+Work: Built weekly sales reports in Python for an online shop.
+Skills: Python, SQL, Excel
+---
+CV 41
+Name: Aditi Desai
+Job: Web developer
+Years of experience: 2
+Work: Built and fixed websites for small companies.
+Skills: JavaScript, HTML, CSS
+---
+CV 42
+Name: Pooja Bose
+Job: School teacher
+Years of experience: 4
+Work: Taught maths to classes of forty students.
+Skills: Teaching, Planning
+---
+CV 43
+Name: Esha Iyer
+Job: Bank cashier
+Years of experience: 11
+Work: Served customers at a bank counter and balanced cash daily.
+Skills: Cash handling, Excel
+---
+CV 44
+Name: Divya Reddy
+Job: Test engineer
+Years of experience: 5
+Work: Wrote Python tests for a travel booking app.
+Skills: Python, Testing
+---
+CV 45
+Name: Esha Nair
+Job: Accountant
+Years of experience: 2
+Work: Prepared monthly accounts and tax papers for a factory.
+Skills: Accounting, Excel
+---
+CV 46
+Name: Divya Thomas
+Job: Graphic designer
+Years of experience: 3
+Work: Designed posters and packaging for food brands.
+Skills: Drawing, Photo editing
+---
+CV 47
+Name: Ravi Kumar
+Job: Operations analyst
+Years of experience: 4
+Work: Four years in bank operations. Automated checks in Python.
+Skills: Python, Excel
+---
+CV 48
+Name: Anil Sharma
+Job: Delivery planner
+Years of experience: 12
+Work: Planned daily routes for thirty delivery vans.
+Skills: Planning, Excel
+---
+CV 49
+Name: Bhavna Sharma
+Job: Backend developer
+Years of experience: 11
+Work: Built the booking service for a hotel group in Java.
+Skills: Java, SQL
+---
+CV 50
+Name: Isha Bose
+Job: Customer support lead
+Years of experience: 11
+Work: Led a phone support team for a telecom company.
+Skills: Communication, Training
+---
+CV 51
+Name: Tarun Menon
+Job: Shop manager
+Years of experience: 6
+Work: Ran a clothing shop with a team of eight.
+Skills: Excel, Sales
+---
+CV 52
+Name: Sneha Joshi
+Job: Nurse
+Years of experience: 3
+Work: Cared for patients on a busy hospital ward.
+Skills: Patient care, Record keeping
+---
+CV 53
+Name: Jatin Joshi
+Job: Data analyst
+Years of experience: 5
+Work: Built weekly sales reports in Python for an online shop.
+Skills: Python, SQL, Excel
+---
+CV 54
+Name: Jatin Verma
+Job: Web developer
+Years of experience: 3
+Work: Built and fixed websites for small companies.
+Skills: JavaScript, HTML, CSS
+---
+CV 55
+Name: Lokesh Joshi
+Job: School teacher
+Years of experience: 8
+Work: Taught maths to classes of forty students.
+Skills: Teaching, Planning
+---
+CV 56
+Name: Yamini Ghosh
+Job: Bank cashier
+Years of experience: 4
+Work: Served customers at a bank counter and balanced cash daily.
+Skills: Cash handling, Excel
+---
+CV 57
+Name: Gauri Bose
+Job: Test engineer
+Years of experience: 12
+Work: Wrote Python tests for a travel booking app.
+Skills: Python, Testing
+---
+CV 58
+Name: Omkar Pillai
+Job: Accountant
+Years of experience: 2
+Work: Prepared monthly accounts and tax papers for a factory.
+Skills: Accounting, Excel
+---
+CV 59
+Name: Anil Menon
+Job: Graphic designer
+Years of experience: 7
+Work: Designed posters and packaging for food brands.
+Skills: Drawing, Photo editing
+---
+CV 60
+Name: Farhan Iyer
+Job: Delivery planner
+Years of experience: 8
+Work: Planned daily routes for thirty delivery vans.
+Skills: Planning, Excel
+---
+CV 61
+Name: Yamini Pillai
+Job: Backend developer
+Years of experience: 3
+Work: Built the booking service for a hotel group in Java.
+Skills: Java, SQL
+---
+CV 62
+Name: Anil Nair
+Job: Customer support lead
+Years of experience: 11
+Work: Led a phone support team for a telecom company.
+Skills: Communication, Training
+---
+CV 63
+Name: Meera Rao
+Job: Loan officer
+Years of experience: 6
+Work: Handled loans at a branch and helped families apply.
+Skills: Customer service, Excel
+---
+CV 64
+Name: Sneha Sharma
+Job: Shop manager
+Years of experience: 4
+Work: Ran a clothing shop with a team of eight.
+Skills: Excel, Sales
+---
+CV 65
+Name: Nisha Sharma
+Job: Nurse
+Years of experience: 3
+Work: Cared for patients on a busy hospital ward.
+Skills: Patient care, Record keeping
+---
+CV 66
+Name: Esha Verma
+Job: Data analyst
+Years of experience: 12
+Work: Built weekly sales reports in Python for an online shop.
+Skills: Python, SQL, Excel
+---
+CV 67
+Name: Aditi Chopra
+Job: Web developer
+Years of experience: 7
+Work: Built and fixed websites for small companies.
+Skills: JavaScript, HTML, CSS
+---
+CV 68
+Name: Harish Pillai
+Job: School teacher
+Years of experience: 9
+Work: Taught maths to classes of forty students.
+Skills: Teaching, Planning
+---
+CV 69
+Name: Bhavna Chopra
+Job: Bank cashier
+Years of experience: 7
+Work: Served customers at a bank counter and balanced cash daily.
+Skills: Cash handling, Excel
+---
+CV 70
+Name: Kavya Iyer
+Job: Test engineer
+Years of experience: 6
+Work: Wrote Python tests for a travel booking app.
+Skills: Python, Testing
+---
+CV 71
+Name: Sneha Bose
+Job: Accountant
+Years of experience: 7
+Work: Prepared monthly accounts and tax papers for a factory.
+Skills: Accounting, Excel
+---
+CV 72
+Name: Farhan Pillai
+Job: Graphic designer
+Years of experience: 4
+Work: Designed posters and packaging for food brands.
+Skills: Drawing, Photo editing
+---
+CV 73
+Name: Isha Iyer
+Job: Delivery planner
+Years of experience: 6
+Work: Planned daily routes for thirty delivery vans.
+Skills: Planning, Excel
+---
+CV 74
+Name: Varun Verma
+Job: Backend developer
+Years of experience: 6
+Work: Built the booking service for a hotel group in Java.
+Skills: Java, SQL
+---
+CV 75
+Name: Divya Iyer
+Job: Customer support lead
+Years of experience: 2
+Work: Led a phone support team for a telecom company.
+Skills: Communication, Training
+---
+CV 76
+Name: Varun Bose
+Job: Shop manager
+Years of experience: 12
+Work: Ran a clothing shop with a team of eight.
+Skills: Excel, Sales
+---
+CV 77
+Name: Isha Verma
+Job: Nurse
+Years of experience: 6
+Work: Cared for patients on a busy hospital ward.
+Skills: Patient care, Record keeping
+---
+CV 78
+Name: Divya Pillai
+Job: Data analyst
+Years of experience: 1
+Work: Built weekly sales reports in Python for an online shop.
+Skills: Python, SQL, Excel
+---
+CV 79
+Name: Bhavna Kulkarni
+Job: Web developer
+Years of experience: 6
+Work: Built and fixed websites for small companies.
+Skills: JavaScript, HTML, CSS
+---
+CV 80
+Name: Farhan Verma
+Job: School teacher
+Years of experience: 9
+Work: Taught maths to classes of forty students.
+Skills: Teaching, Planning
+---
+CV 81
+Name: Lokesh Iyer
+Job: Bank cashier
+Years of experience: 8
+Work: Served customers at a bank counter and balanced cash daily.
+Skills: Cash handling, Excel
+---
+CV 82
+Name: Omkar Bose
+Job: Test engineer
+Years of experience: 8
+Work: Wrote Python tests for a travel booking app.
+Skills: Python, Testing
+---
+CV 83
+Name: Manoj Sharma
+Job: Accountant
+Years of experience: 12
+Work: Prepared monthly accounts and tax papers for a factory.
+Skills: Accounting, Excel
+---
+CV 84
+Name: Isha Pillai
+Job: Graphic designer
+Years of experience: 1
+Work: Designed posters and packaging for food brands.
+Skills: Drawing, Photo editing
+---
+CV 85
+Name: Sneha Menon
+Job: Delivery planner
+Years of experience: 7
+Work: Planned daily routes for thirty delivery vans.
+Skills: Planning, Excel
+---
+CV 86
+Name: Farhan Kulkarni
+Job: Backend developer
+Years of experience: 6
+Work: Built the booking service for a hotel group in Java.
+Skills: Java, SQL
+---
+CV 87
+Name: Wasim Desai
+Job: Customer support lead
+Years of experience: 9
+Work: Led a phone support team for a telecom company.
+Skills: Communication, Training
+---
+CV 88
+Name: Farhan Menon
+Job: Shop manager
+Years of experience: 10
+Work: Ran a clothing shop with a team of eight.
+Skills: Excel, Sales
+---
+CV 89
+Name: Harish Sharma
+Job: Nurse
+Years of experience: 5
+Work: Cared for patients on a busy hospital ward.
+Skills: Patient care, Record keeping
+---
+CV 90
+Name: Sneha Reddy
+Job: Data analyst
+Years of experience: 9
+Work: Built weekly sales reports in Python for an online shop.
+Skills: Python, SQL, Excel
+---
+CV 91
+Name: Farhan Fernandes
+Job: Web developer
+Years of experience: 2
+Work: Built and fixed websites for small companies.
+Skills: JavaScript, HTML, CSS
+---
+CV 92
+Name: Uma Desai
+Job: School teacher
+Years of experience: 2
+Work: Taught maths to classes of forty students.
+Skills: Teaching, Planning
+---
+CV 93
+Name: Varun Joshi
+Job: Bank cashier
+Years of experience: 4
+Work: Served customers at a bank counter and balanced cash daily.
+Skills: Cash handling, Excel
+---
+CV 94
+Name: Manoj Ghosh
+Job: Test engineer
+Years of experience: 2
+Work: Wrote Python tests for a travel booking app.
+Skills: Python, Testing
+---
+CV 95
+Name: Chetan Thomas
+Job: Accountant
+Years of experience: 2
+Work: Prepared monthly accounts and tax papers for a factory.
+Skills: Accounting, Excel
+---
+CV 96
+Name: Kavya Thomas
+Job: Graphic designer
+Years of experience: 5
+Work: Designed posters and packaging for food brands.
+Skills: Drawing, Photo editing
+---
+CV 97
+Name: Manoj Menon
+Job: Delivery planner
+Years of experience: 5
+Work: Planned daily routes for thirty delivery vans.
+Skills: Planning, Excel
+---
+CV 98
+Name: Omkar Verma
+Job: Backend developer
+Years of experience: 1
+Work: Built the booking service for a hotel group in Java.
+Skills: Java, SQL
+---
+CV 99
+Name: Manoj Fernandes
+Job: Customer support lead
+Years of experience: 3
+Work: Led a phone support team for a telecom company.
+Skills: Communication, Training
+---
+CV 100
+Name: Manoj Joshi
+Job: Shop manager
+Years of experience: 5
+Work: Ran a clothing shop with a team of eight.
+Skills: Excel, Sales

@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Why AI Answers Appear Word by Word | Mastaaru</title><meta name="description" content="What streaming is, and how to add it to your program."><meta name="theme-color" content="#B55A45">
+<link rel="icon" href="favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="icon-180.png">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Mastaaru"><meta property="og:title" content="Why AI Answers Appear Word by Word"><meta property="og:description" content="What streaming is, and how to add it to your program."><meta property="og:url" content="https://hello-mastaaru.netlify.app/streaming"><meta property="og:image" content="https://hello-mastaaru.netlify.app/share.png"><meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="style.css"><link rel="stylesheet" href="blog.css"></head><body>
+<header><a class="brand" href="index.html" aria-label="Mastaaru"><span>Mast</span><span>aaru</span></a><a href="blogs.html">Blogs</a><a href="index.html#tracks">Join</a></header>
+<main><ol class="jm" aria-label="Learning journey"><li><i>1</i><span>Understand</span></li><li><i>2</i><span>Use well</span></li><li><i>3</i><span>Connect</span></li><li class=now aria-current=step><i>4</i><span>Set up</span></li><li><i>5</i><span>Your data</span></li><li><i>6</i><span>Agents</span></li><li><i>7</i><span>Together</span></li></ol><p class="where">Stage 4: Set up and build</p>
+<p>31 December 2026</p><h1>Why AI Answers Appear Word by Word</h1>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="open" viewBox="0 0 64 64"><path d="M32 16C24 10 14 10 6 13V52C14 49 24 49 32 55C40 49 50 49 58 52V13C50 10 40 10 32 16Z" fill="#fff" stroke="#252525" stroke-width="2.5"/><path d="M32 16V55" stroke="#252525" stroke-width="2.5"/><path d="M13 23Q20 21 26 25M13 32Q20 30 26 34M51 32Q44 30 38 34" stroke="#CDB190" stroke-width="3" fill="none"/><path d="M51 23Q44 21 38 25" stroke="#B55A45" stroke-width="5" fill="none"/></symbol><symbol id="shut" viewBox="0 0 64 64"><rect x="13" y="8" width="38" height="48" rx="4" fill="#CDB190" stroke="#252525" stroke-width="2.5"/><path d="M21 8V56" stroke="#252525" stroke-width="2.5"/><path d="M29 20H43" stroke="#252525" stroke-width="3" stroke-linecap="round"/></symbol></svg><div class="link"><div><b>Last time</b>Your program asked AI a question and got one answer.</div><div><b>Today’s question</b>Why do AI apps show answers word by word?</div></div>
+
+<h2>The problem</h2><p>You ask for a long answer and see a blank screen for ten seconds. Is it working? Is it broken? You cannot tell.</p>
+<h2>The short answer</h2><p class="short">AI writes one piece at a time. Streaming sends you each piece as soon as it is ready, instead of waiting for the end.</p>
+<h2>See the difference</h2><div class="tl"><b>Without streaming</b><div><i class="w" style="flex:9">waiting…</i><i class="a" style="flex:1.6">all</i></div><b>With streaming</b><div><i class="w" style="flex:1">…</i><i class="a" style="flex:9.6">words keep appearing</i></div><p><span>0 seconds</span><span>10 seconds</span></p></div><p class="cap">Example times. Both finish together, but one lets you start reading early.</p>
+<h2>Think of a restaurant</h2><div class="two"><div><svg aria-hidden="true"><use href="#shut"/></svg><b>Without streaming</b>The kitchen sends everything only when the last dish is ready.</div><div class="yes"><svg aria-hidden="true"><use href="#open"/></svg><b>With streaming</b>Each dish arrives as soon as it is cooked.</div></div>
+<h2>Build it</h2><div class="step"><h3><i>1</i>Add the program</h3><p>Download it into your <code>my-first-app</code> folder.</p><figure class="code"><figcaption>stream.py (scroll to see all of it)</figcaption><pre tabindex="0"><code># /// script
+# dependencies = [&quot;requests&quot;]
+# ///
+import json
+import os
+import requests
+
+reply = requests.post(
+    os.environ[&quot;AI_URL&quot;],
+    headers={&quot;Authorization&quot;: &quot;Bearer &quot; + os.environ[&quot;AI_KEY&quot;]},
+    json={
+        &quot;model&quot;: os.environ[&quot;AI_MODEL&quot;],
+        &quot;stream&quot;: True,
+        &quot;messages&quot;: [{&quot;role&quot;: &quot;user&quot;, &quot;content&quot;: &quot;In 80 words, how do I write a good CV?&quot;}],
+    },
+    stream=True,
+    timeout=60,
+)
+reply.raise_for_status()
+
+for line in reply.iter_lines():
+    text = line.decode(&quot;utf-8&quot;)
+    if not text.startswith(&quot;data: &quot;) or text == &quot;data: [DONE]&quot;:
+        continue
+    choices = json.loads(text[6:]).get(&quot;choices&quot;)
+    if choices:
+        print(choices[0][&quot;delta&quot;].get(&quot;content&quot;) or &quot;&quot;, end=&quot;&quot;, flush=True)
+print()</code></pre></figure><p><a href="files/stream.py" download>Download stream.py</a></p></div><div class="step"><h3><i>2</i>Run it</h3><div class="type"><span class="lab">Type this, then press Enter</span><code>uv run --env-file .env stream.py</code></div><div class="see"><span class="lab">You should see</span>The answer grows on your screen, piece by piece.</div></div>
+<h2>What changed from last time?</h2><div class="cv"><b>"stream": True</b> asks the provider to send pieces.</div><div class="cv"><b>The for loop</b> reads each piece as it arrives.</div><div class="cv"><b>flush=True</b> shows it at once instead of saving it up.</div><div class="cv"><b>[DONE]</b> is the message that says the answer has ended.</div>
+<h2>What people often confuse</h2><div class="cards"><div>“Streaming makes AI think faster.”<b>✗ False</b><small>You see the start sooner. The total time is about the same.</small></div><div>“Streaming costs less.”<b>✗ False</b><small>You normally pay for the same tokens.</small></div><div class=t>“It is not always needed.”<b>✓ True</b><small>A program that waits for the full result can skip it.</small></div></div>
+<h2>Interview corner</h2><div class="iv"><p><strong>“Why and when would you use streaming?”</strong></p><p>“I use it when a person is waiting, because it shortens the time to the first word, so the app feels faster. The total time stays about the same. For background jobs, or when I must check the full answer before showing it, I do not stream.”</p><details><summary>Follow-up: What is time to first token?</summary><p>The wait between sending the request and receiving the first piece of the answer. It strongly affects how fast an app feels.</p></details><details><summary>Follow-up: What is hard about streaming?</summary><p>The connection can break halfway, and safety checks on the full answer can only finish at the end.</p></details></div>
+<h2>Our CV agent so far</h2><p>Today we added live answers.</p><ol class="grow"><li>Clear rules<small>System prompt</small></li><li>AI model<small>Called by API</small></li><li class=new>Live answers<small>Streaming, added today</small></li><li class=soon>Your files<small>Coming later</small></li><li class=soon>Tools<small>Coming later</small></li><li class=soon>Safety checks<small>Coming later</small></li></ol>
+<h2>Remember this</h2><p class="last">Same answer.<br>Same total time.<br>A much shorter wait to start reading.</p>
+<div class="next"><span class="lab">But one problem remains</span>The answers look good, but AI still knows nothing about our candidates. How do we give it a CV?</div><nav class="pn" aria-label="Previous and next blog"><div><a href="first-ai-call.html"><small>← Previous</small>Make Your First AI Call from Code</a></div><div><a href="ask-one-cv.html"><small>Next →</small>Ask One CV a Question</a></div></nav>
+<p>Want to learn this with a teacher? <a href="index.html#tracks">See the weekend classes</a>.</p>
+<p>Sai Pavan Tadem</p><p><a href="blogs.html">All blogs</a></p></main>
+<footer>Questions? <a href="mailto:hello.mastaaru@gmail.com">hello.mastaaru@gmail.com</a></footer>
+</body></html>

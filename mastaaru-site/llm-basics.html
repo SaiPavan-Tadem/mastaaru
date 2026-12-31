@@ -50,11 +50,18 @@ details{margin-top:8px}summary{cursor:pointer;color:#B55A45;font-weight:600}
 .days b{display:block;background:#764262;color:#fff;font-size:16px;padding:7px;margin-bottom:12px}
 .path{display:block;width:100%;max-width:620px;margin:10px auto}
 @media(max-width:600px){.kit{grid-template-columns:1fr}.io svg{width:50px;height:50px}.pair{gap:10px}.pair.stack{grid-template-columns:1fr}.pane{font-size:16px}.pane.role{padding:10px 8px}}
-</style></head><body>
+.jm{list-style:none;display:flex;padding:0!important;margin:0 0 6px!important}
+.jm li{flex:1;text-align:center;font-size:13px;line-height:1.2;position:relative;padding:0!important}
+.jm li+li::before{content:"";position:absolute;top:13px;right:50%;width:100%;height:2px;background:#CDB190;z-index:-1}
+.jm i{display:block;width:28px;height:28px;line-height:24px;margin:0 auto 5px;border:2px solid #CDB190;border-radius:50%;background:#fff;font-style:normal;font-weight:700;font-size:14px}
+.jm .now{font-weight:700;color:#764262}.jm .now i{background:#764262;border-color:#764262;color:#fff}
+.where{font-size:15px;font-weight:600;color:#764262;text-align:center}
+.pn{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:18px 0 24px}.pn>div{display:grid;gap:8px;align-content:start}.pn a{display:block;border:1px solid #CDB190;border-radius:12px;padding:10px 14px;text-decoration:none;font-weight:600;line-height:1.3}.pn a:hover{background:#F5F0E1}.pn small{display:block;font-weight:400;font-size:14px;color:#764262}.pn>div+div{text-align:right}
+@media(max-width:600px){.jm span{display:none}}</style></head><body>
 <header><a class="brand" href="index.html" aria-label="Mastaaru"><span>Mast</span><span>aaru</span></a><a href="blogs.html">Blogs</a><a href="index.html#tracks">Join</a></header>
-<main><p>30 December 2026</p><h1>Same AI. Better answers.</h1>
+<main><ol class="jm" aria-label="Learning journey"><li><i>1</i><span>Understand</span></li><li class=now aria-current=step><i>2</i><span>Use well</span></li><li><i>3</i><span>Connect</span></li><li><i>4</i><span>Set up</span></li><li><i>5</i><span>Your data</span></li><li><i>6</i><span>Agents</span></li><li><i>7</i><span>Together</span></li></ol><p class="where">Stage 2: Use AI well</p><p>30 December 2026</p><h1>Same AI. Better answers.</h1>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="teacher" viewBox="0 0 64 64"><rect x="5" y="8" width="54" height="38" rx="4" fill="#764262"/><text x="32" y="34" font-size="19" font-weight="700" text-anchor="middle" fill="#fff">ABC</text><path d="M20 46L14 59M44 46L50 59" stroke="#252525" stroke-width="3" stroke-linecap="round"/></symbol><symbol id="bank" viewBox="0 0 64 64"><path d="M5 24L32 6L59 24Z" fill="#B55A45"/><path d="M13 28V48M26 28V48M38 28V48M51 28V48" stroke="#CDB190" stroke-width="6"/><path d="M6 54H58" stroke="#252525" stroke-width="6"/></symbol><symbol id="good" viewBox="0 0 64 64"><circle cx="32" cy="32" r="25" fill="#764262"/><circle cx="23" cy="26" r="3.5" fill="#fff"/><circle cx="41" cy="26" r="3.5" fill="#fff"/><path d="M20 38Q32 50 44 38" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round"/></symbol><symbol id="bad" viewBox="0 0 64 64"><circle cx="32" cy="32" r="25" fill="#B55A45"/><circle cx="23" cy="26" r="3.5" fill="#fff"/><circle cx="41" cy="26" r="3.5" fill="#fff"/><path d="M21 45Q32 34 43 45" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round"/></symbol></svg>
-<p>An <strong>LLM</strong> is the AI behind chat apps like ChatGPT. You type, it writes back.</p>
+<p>An <strong>LLM</strong> is the AI behind AI chat apps. You type, it writes back.</p>
 <h2>1. Ask clearly</h2>
 <div class="pair stack"><div class="pane"><b>✗ Unclear</b><div class="you">What can I cook?</div><div class="bot">Pasta, soup, salad, curry…</div></div><div class="pane"><b>✓ Clear</b><div class="you">I have eggs, rice and tomatoes. What can I cook? Give me 3 short steps.</div><div class="bot"><strong>Tomato egg fried rice</strong><br>1. Cook the tomatoes.<br>2. Stir in the eggs.<br>3. Mix in cooked rice.</div></div></div>
 <h2>2. Set the rules</h2>
@@ -68,6 +75,7 @@ details{margin-top:8px}summary{cursor:pointer;color:#B55A45;font-weight:600}
 <div class="cards"><div>“If AI sounds sure, it must be right.”<b>✗ False</b><small>Check important facts.</small></div><div>“A longer question is always better.”<b>✗ False</b><small>Clear beats long.</small></div><div class=t>“I can say ‘make it shorter’.”<b>✓ True</b><small>Just reply in the same chat.</small></div></div>
 <p class="last">Ask clearly.<br>Set the rules.<br>Show an example.</p>
 <p>Want to practice live? <a href="index.html#tracks">See the weekend classes</a>.</p>
+<nav class="pn" aria-label="Previous and next blog"><div><a href="why-ai-sounds-sure.html"><small>← Previous</small>Why AI Sounds Sure Even When It Is Wrong</a></div><div><a href="system-vs-user-prompt.html"><small>Next →</small>System Prompt vs User Prompt: Who Sets the Rules?</a></div></nav>
 <p>Sai Pavan Tadem</p><p><a href="blogs.html">All blogs</a></p></main>
 <footer>Questions? <a href="mailto:hello.mastaaru@gmail.com">hello.mastaaru@gmail.com</a></footer>
 </body></html>

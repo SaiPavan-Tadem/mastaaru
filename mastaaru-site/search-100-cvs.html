@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Search 100 CVs with RAG | Mastaaru</title><meta name="description" content="Build a small RAG program that searches 100 made-up CVs."><meta name="theme-color" content="#B55A45">
+<link rel="icon" href="favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="icon-180.png">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Mastaaru"><meta property="og:title" content="Search 100 CVs with RAG"><meta property="og:description" content="Build a small RAG program that searches 100 made-up CVs."><meta property="og:url" content="https://hello-mastaaru.netlify.app/search-100-cvs"><meta property="og:image" content="https://hello-mastaaru.netlify.app/share.png"><meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="style.css"><link rel="stylesheet" href="blog.css"></head><body>
+<header><a class="brand" href="index.html" aria-label="Mastaaru"><span>Mast</span><span>aaru</span></a><a href="blogs.html">Blogs</a><a href="index.html#tracks">Join</a></header>
+<main><ol class="jm" aria-label="Learning journey"><li><i>1</i><span>Understand</span></li><li><i>2</i><span>Use well</span></li><li><i>3</i><span>Connect</span></li><li><i>4</i><span>Set up</span></li><li class=now aria-current=step><i>5</i><span>Your data</span></li><li><i>6</i><span>Agents</span></li><li><i>7</i><span>Together</span></li></ol><p class="where">Stage 5: Use your own data</p>
+<p>31 December 2026</p><h1>Search 100 CVs with RAG</h1>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="add" viewBox="0 0 64 64"><rect x="8" y="5" width="38" height="50" rx="5" fill="#F5F0E1" stroke="#252525" stroke-width="2.5"/><path d="M16 16H38M16 24H38" stroke="#CDB190" stroke-width="3" stroke-linecap="round"/><path d="M16 34H32" stroke="#B55A45" stroke-width="4" stroke-linecap="round"/><circle cx="46" cy="46" r="13" fill="#764262"/><path d="M46 39V53M39 46H53" stroke="#fff" stroke-width="3.5" stroke-linecap="round"/></symbol><symbol id="coin" viewBox="0 0 64 64"><circle cx="32" cy="32" r="25" fill="#CDB190" stroke="#252525" stroke-width="2.5"/><circle cx="32" cy="32" r="17" fill="#F5F0E1" stroke="#252525" stroke-width="2.5"/><path d="M25 40V27M32 40V22M39 40V32" stroke="#B55A45" stroke-width="4.5" stroke-linecap="round"/></symbol><symbol id="find" viewBox="0 0 64 64"><rect x="8" y="5" width="36" height="48" rx="5" fill="#F5F0E1" stroke="#252525" stroke-width="2.5"/><path d="M16 16H36M16 24H36M16 32H26" stroke="#CDB190" stroke-width="3" stroke-linecap="round"/><circle cx="40" cy="38" r="12" fill="#fff" stroke="#B55A45" stroke-width="4"/><path d="M49 47L58 57" stroke="#B55A45" stroke-width="5" stroke-linecap="round"/></symbol><symbol id="say" viewBox="0 0 64 64"><path d="M12 8H52Q58 8 58 14V38Q58 44 52 44H30L18 56V44H12Q6 44 6 38V14Q6 8 12 8Z" fill="#F5F0E1" stroke="#252525" stroke-width="2.5"/><path d="M20 27L29 35L45 18" fill="none" stroke="#764262" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></symbol><symbol id="shut" viewBox="0 0 64 64"><rect x="13" y="8" width="38" height="48" rx="4" fill="#CDB190" stroke="#252525" stroke-width="2.5"/><path d="M21 8V56" stroke="#252525" stroke-width="2.5"/><path d="M29 20H43" stroke="#252525" stroke-width="3" stroke-linecap="round"/></symbol></svg><div class="link"><div><b>Last time</b>Embeddings place similar meanings close together.</div><div><b>Today’s question</b>Can we search all 100 CVs with our own program?</div></div>
+
+<h2>The problem</h2><p>We want one question, 100 CVs, and an answer with proof.</p>
+<h2>The short answer</h2><p class="short">Save the meaning of every CV as numbers. For each question, find the 15 closest CVs, add them to the question and let AI answer.</p><div class="rag n3"><div><svg aria-hidden="true"><use href="#find"/></svg><b>Find</b>15 closest CVs</div><i>→</i><div><svg aria-hidden="true"><use href="#add"/></svg><b>Add</b>CVs + question</div><i>→</i><div><svg aria-hidden="true"><use href="#say"/></svg><b>Answer</b>with CV numbers</div></div>
+<h2>Build it, step by step</h2><div class="step"><h3><i>1</i>Add two more settings</h3><p>You need an <strong>embedding model</strong>. Check that your provider has one, then add two lines to your <code>.env</code> file:</p><figure class="code"><figcaption>.env</figcaption><pre tabindex="0"><code>AI_EMBED_URL=paste-the-embeddings-address
+AI_EMBED_MODEL=paste-the-embedding-model-name</code></pre></figure></div><div class="step"><h3><i>2</i>Get the 100 CVs</h3><p>All the people are made up. Move the file into <code>my-first-app</code>.</p><p><a href="files/cvs.txt" download>Download cvs.txt</a></p></div><div class="step"><h3><i>3</i>Get the program</h3><p>Put it in the same folder.</p><figure class="code"><figcaption>search_cvs.py (scroll to see all of it)</figcaption><pre tabindex="0"><code># /// script
+# dependencies = [&quot;requests&quot;]
+# ///
+import json
+import math
+import os
+from pathlib import Path
+import requests
+
+HEADERS = {&quot;Authorization&quot;: &quot;Bearer &quot; + os.environ[&quot;AI_KEY&quot;]}
+
+
+def embed(texts):
+    &quot;&quot;&quot;Turn each text into a list of numbers that stands for its meaning.&quot;&quot;&quot;
+    reply = requests.post(
+        os.environ[&quot;AI_EMBED_URL&quot;],
+        headers=HEADERS,
+        json={&quot;model&quot;: os.environ[&quot;AI_EMBED_MODEL&quot;], &quot;input&quot;: texts},
+        timeout=120,
+    )
+    reply.raise_for_status()
+    return [item[&quot;embedding&quot;] for item in reply.json()[&quot;data&quot;]]
+
+
+def closeness(a, b):
+    &quot;&quot;&quot;Higher means closer in meaning.&quot;&quot;&quot;
+    dot = sum(x * y for x, y in zip(a, b))
+    return dot / (math.hypot(*a) * math.hypot(*b))
+
+
+# 0. Get ready: one part per CV. Done once, then saved.
+cvs = Path(&quot;cvs.txt&quot;).read_text(encoding=&quot;utf-8&quot;).strip().split(&quot;\n---\n&quot;)
+saved = Path(&quot;cvs_index.json&quot;)
+if not saved.exists():
+    saved.write_text(json.dumps(embed(cvs)))
+numbers = json.loads(saved.read_text())
+
+question = input(&quot;Your question: &quot;)
+
+# 1. Find: the 15 closest CVs
+q = embed([question])[0]
+ranked = sorted(zip(cvs, numbers), key=lambda pair: closeness(q, pair[1]), reverse=True)
+found = [cv for cv, _ in ranked[:15]]
+print(&quot;Found:&quot;, &quot;, &quot;.join(cv.split(&quot;\n&quot;)[0] for cv in found))
+
+# 2. Add: put the CVs and the question together
+message = &quot;CVs:\n&quot; + &quot;\n\n&quot;.join(found) + &quot;\n\nQuestion: &quot; + question
+
+# 3. Answer
+reply = requests.post(
+    os.environ[&quot;AI_URL&quot;],
+    headers=HEADERS,
+    json={
+        &quot;model&quot;: os.environ[&quot;AI_MODEL&quot;],
+        &quot;messages&quot;: [
+            {&quot;role&quot;: &quot;system&quot;, &quot;content&quot;: &quot;Answer only from these CVs. Give the CV number for each fact. If the answer is not there, say so.&quot;},
+            {&quot;role&quot;: &quot;user&quot;, &quot;content&quot;: message},
+        ],
+    },
+    timeout=60,
+)
+reply.raise_for_status()
+print(reply.json()[&quot;choices&quot;][0][&quot;message&quot;][&quot;content&quot;])</code></pre></figure><p><a href="files/search_cvs.py" download>Download search_cvs.py</a></p></div><div class="step"><h3><i>4</i>Run it and ask</h3><div class="type"><span class="lab">Type this, then press Enter</span><code>uv run --env-file .env search_cvs.py</code></div><div class="type"><span class="lab">When it asks for your question, type this</span>Who knows Python and has worked in a bank?</div><div class="see"><span class="lab">You should see</span>A list of the CVs it found, then an answer that names <strong>Ravi (CV 47)</strong> and <strong>Asha (CV 12)</strong>.</div></div><div class="step"><h3><i>5</i>Ask with different words</h3><div class="type"><span class="lab">Run it again and type this</span>Who has experience giving loans to people?</div><div class="see"><span class="lab">You should see</span><strong>Meera (CV 63)</strong>. Her CV says “Handled loans at a branch”.</div></div><p>The first run takes longer, because it turns all 100 CVs into numbers. It saves them in <code>cvs_index.json</code>. If you change <code>cvs.txt</code> or the embedding model, delete that file and run again.</p>
+<h2>Why 15 CVs, and not 5?</h2><p>We tested it. For one wording of the question, Asha came 5th. For another, she came 12th. With only 5 CVs, the program would sometimes miss her.</p><div class="two"><div><svg aria-hidden="true"><use href="#shut"/></svg><b>Too few</b>You may miss the right person.</div><div class="yes"><svg aria-hidden="true"><use href="#coin"/></svg><b>Too many</b>It costs more, and AI has more to read.</div></div><p>There is no perfect number. Test with questions whose answers you already know.</p>
+<h2>What people often confuse</h2><div class="cards"><div>“If it is not found, it does not exist.”<b>✗ False</b><small>The search may have missed it.</small></div><div>“Each CV must be cut into pieces.”<b>✗ False</b><small>Ours are short, so one CV is one part. Long files need cutting.</small></div><div class=t>“I should look at what was found first.”<b>✓ True</b><small>Most wrong answers start with a wrong search.</small></div></div>
+<h2>Interview corner</h2><div class="iv"><p><strong>“Walk me through a RAG system you built.”</strong></p><p>“I built a search over 100 CVs. I embedded each CV once and saved the vectors. For each question, I embedded the question, took the 15 closest CVs by cosine similarity, and sent them to the model with rules to cite CV numbers and admit missing answers. I chose 15 after testing, because 5 sometimes missed a right candidate.”</p><details><summary>Follow-up: How do you measure whether search works?</summary><p>I prepare questions with known correct CVs and count how often the right CV is in the results. This is called recall at k.</p></details><details><summary>Follow-up: How would you improve it?</summary><p>I would combine meaning search with word search, add filters such as years of experience, and re-rank the results before sending them.</p></details></div>
+<h2>Our CV agent so far</h2><p>Today our helper can search all your files.</p><ol class="grow"><li>Clear rules<small>System prompt</small></li><li>AI model<small>Called by API</small></li><li>Live answers<small>Streaming</small></li><li class=new>Your files<small>Search with RAG, added today</small></li><li class=soon>Tools<small>Coming later</small></li><li class=soon>Safety checks<small>Coming later</small></li></ol>
+<h2>Remember this</h2><p class="last">Find.<br>Add.<br>Answer.<br>Then check what was found.</p>
+<div class="next"><span class="lab">But one problem remains</span>Now ask it: “How many CVs mention Python?” It sees only 15 CVs, so it cannot count all 100. We need AI that can use a tool.</div><nav class="pn" aria-label="Previous and next blog"><div><a href="finding-meaning.html"><small>← Previous</small>How AI Finds Meaning, Not Just Matching Words</a></div><div><a href="llm-vs-agent.html"><small>Next →</small>LLM vs AI Agent: What Is the Difference?</a></div></nav>
+<p>Want to learn this with a teacher? <a href="index.html#tracks">See the weekend classes</a>.</p>
+<p>Sai Pavan Tadem</p><p><a href="blogs.html">All blogs</a></p></main>
+<footer>Questions? <a href="mailto:hello.mastaaru@gmail.com">hello.mastaaru@gmail.com</a></footer>
+</body></html>

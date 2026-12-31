@@ -84,3 +84,9 @@ main p{max-width:none;margin-bottom:12px;line-height:1.5}
 main ul{margin:6px 0 12px}main li{padding:2px 0}
 .post{padding:14px 0}.post h2{margin:0 0 2px}.post p{margin:0}
 main+footer{padding:16px 24px}
+
+/* home: speech bubble under LinkedIn */
+.say{position:relative;max-width:420px;margin-top:26px;padding:14px 20px;background:var(--khaki);color:var(--text);border-radius:18px;font-size:16px;line-height:1.5}
+.say::before{content:"";position:absolute;top:-11px;left:50%;margin-left:-12px;border:12px solid transparent;border-top:0;border-bottom-color:var(--khaki)}
+.say strong{display:block;margin-bottom:2px;color:var(--plum)}
+@media(min-width:761px){.home section:first-of-type>.me{padding-bottom:40px}.home .photo{--d:clamp(160px,min(calc(var(--title)*4.4),calc(100vh - var(--title) - 432px)),440px)}}

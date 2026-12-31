@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Build the Smallest AI Agent | Mastaaru</title><meta name="description" content="A working AI agent with one tool, in one short file."><meta name="theme-color" content="#B55A45">
+<link rel="icon" href="favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="icon-180.png">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Mastaaru"><meta property="og:title" content="Build the Smallest AI Agent"><meta property="og:description" content="A working AI agent with one tool, in one short file."><meta property="og:url" content="https://hello-mastaaru.netlify.app/smallest-agent"><meta property="og:image" content="https://hello-mastaaru.netlify.app/share.png"><meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="style.css"><link rel="stylesheet" href="blog.css"></head><body>
+<header><a class="brand" href="index.html" aria-label="Mastaaru"><span>Mast</span><span>aaru</span></a><a href="blogs.html">Blogs</a><a href="index.html#tracks">Join</a></header>
+<main><ol class="jm" aria-label="Learning journey"><li><i>1</i><span>Understand</span></li><li><i>2</i><span>Use well</span></li><li><i>3</i><span>Connect</span></li><li><i>4</i><span>Set up</span></li><li><i>5</i><span>Your data</span></li><li class=now aria-current=step><i>6</i><span>Agents</span></li><li><i>7</i><span>Together</span></li></ol><p class="where">Stage 6: Build agents</p>
+<p>31 December 2026</p><h1>Build the Smallest AI Agent</h1>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="ai" viewBox="0 0 64 64"><path d="M22 6V14M32 6V14M42 6V14M22 50V58M32 50V58M42 50V58M6 22H14M6 32H14M6 42H14M50 22H58M50 32H58M50 42H58" stroke="#CDB190" stroke-width="3" stroke-linecap="round"/><rect x="12" y="12" width="40" height="40" rx="9" fill="#B55A45"/><path d="M32 19Q34 30 45 32Q34 34 32 45Q30 34 19 32Q30 30 32 19Z" fill="#FFFFFF"/></symbol><symbol id="laptop" viewBox="0 0 64 64"><rect x="11" y="11" width="42" height="31" rx="4" fill="#fff" stroke="#252525" stroke-width="2.5"/><path d="M4 50H60L56 56H8Z" fill="#CDB190" stroke="#252525" stroke-width="2.5"/><path d="M20 20L27 26L20 32M31 33H42" fill="none" stroke="#B55A45" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></symbol></svg><div class="link"><div><b>Last time</b>An agent is a model with tools and a loop.</div><div><b>Today’s question</b>How small can a real agent be?</div></div>
+
+<h2>The problem</h2><p>Our RAG program could not count. We will give AI one tool that can.</p>
+<h2>The short answer</h2><p class="short">One model, one tool and one loop. That is a complete agent.</p>
+<h2>Who does what?</h2><p>This is the part most people get wrong.</p><div class="two"><div><svg aria-hidden="true"><use href="#ai"/></svg><b>The model decides</b>“I need count_cvs with the word Python.” It only asks.</div><div class="yes"><svg aria-hidden="true"><use href="#laptop"/></svg><b>Your code acts</b>It runs the function and sends the number back.</div></div>
+<h2>Watch one question go through</h2><div class="chat"><div class="you">How many CVs mention Python?</div><div class="bot"><strong>Model asks:</strong> count_cvs(“Python”)</div><div class="you"><strong>Your code replies:</strong> 18</div><div class="bot">18 CVs mention Python.</div></div>
+<h2>Build it, step by step</h2><div class="step"><h3><i>1</i>Get the program</h3><p>Put it in <code>my-first-app</code>, next to <code>cvs.txt</code>.</p><figure class="code"><figcaption>agent.py (scroll to see all of it)</figcaption><pre tabindex="0"><code># /// script
+# dependencies = [&quot;requests&quot;]
+# ///
+import json
+import os
+import re
+from pathlib import Path
+import requests
+
+cvs = Path(&quot;cvs.txt&quot;).read_text(encoding=&quot;utf-8&quot;).strip().split(&quot;\n---\n&quot;)
+
+
+def count_cvs(word):
+    &quot;&quot;&quot;The tool: count the CVs that contain a whole word.&quot;&quot;&quot;
+    whole_word = r&quot;\b&quot; + re.escape(word) + r&quot;\b&quot;
+    return sum(bool(re.search(whole_word, cv, re.IGNORECASE)) for cv in cvs)
+
+
+tools = [{
+    &quot;type&quot;: &quot;function&quot;,
+    &quot;function&quot;: {
+        &quot;name&quot;: &quot;count_cvs&quot;,
+        &quot;description&quot;: &quot;Count how many of the 100 CVs contain a word.&quot;,
+        &quot;parameters&quot;: {
+            &quot;type&quot;: &quot;object&quot;,
+            &quot;properties&quot;: {&quot;word&quot;: {&quot;type&quot;: &quot;string&quot;}},
+            &quot;required&quot;: [&quot;word&quot;],
+        },
+    },
+}]
+
+messages = [{&quot;role&quot;: &quot;user&quot;, &quot;content&quot;: input(&quot;Your question: &quot;)}]
+
+for step in range(5):  # never more than 5 steps
+    reply = requests.post(
+        os.environ[&quot;AI_URL&quot;],
+        headers={&quot;Authorization&quot;: &quot;Bearer &quot; + os.environ[&quot;AI_KEY&quot;]},
+        json={&quot;model&quot;: os.environ[&quot;AI_MODEL&quot;], &quot;messages&quot;: messages, &quot;tools&quot;: tools},
+        timeout=60,
+    )
+    reply.raise_for_status()
+    answer = reply.json()[&quot;choices&quot;][0][&quot;message&quot;]
+    messages.append(answer)
+
+    if not answer.get(&quot;tool_calls&quot;):  # no tool needed: we are done
+        print(answer[&quot;content&quot;])
+        break
+
+    for call in answer[&quot;tool_calls&quot;]:  # the model asks, our code runs it
+        word = json.loads(call[&quot;function&quot;][&quot;arguments&quot;])[&quot;word&quot;]
+        result = count_cvs(word)
+        print(f&quot;[tool] count_cvs({word}) = {result}&quot;)
+        messages.append({&quot;role&quot;: &quot;tool&quot;, &quot;tool_call_id&quot;: call[&quot;id&quot;], &quot;content&quot;: str(result)})
+else:
+    print(&quot;Stopped after 5 steps.&quot;)</code></pre></figure><p><a href="files/agent.py" download>Download agent.py</a></p></div><div class="step"><h3><i>2</i>Run it</h3><p>Your model must support <strong>tool calling</strong>. Check its page in your provider’s guide.</p><div class="type"><span class="lab">Type this, then press Enter</span><code>uv run --env-file .env agent.py</code></div><div class="type"><span class="lab">When it asks for your question, type this</span>How many CVs mention Python?</div><div class="see"><span class="lab">You should see</span><code>[tool] count_cvs(Python) = 18
+18 CVs mention Python.</code></div></div><div class="step"><h3><i>3</i>Ask something that needs no tool</h3><div class="type"><span class="lab">Run it again and type this</span>Say hello in three words.</div><div class="see"><span class="lab">You should see</span>A greeting, with no <code>[tool]</code> line. The model decided that it did not need the tool.</div></div>
+<h2>The four parts in the code</h2><div class="cv"><b>count_cvs:</b> the tool. Ordinary Python, no AI.</div><div class="cv"><b>tools:</b> a description, so the model knows what the tool does.</div><div class="cv"><b>for step in range(5):</b> the loop, with a limit.</div><div class="cv"><b>role “tool”:</b> the result going back to the model.</div>
+<h2>A real mistake we made</h2><p>Our first version counted <strong>16</strong> CVs for “Java”. The right answer is <strong>8</strong>. It was also counting “JavaScript”, because that word contains “Java”.</p><p>The AI was fine. The tool was wrong. We fixed it by matching whole words only. <strong>Always test your tools without AI first.</strong></p>
+<h2>What people often confuse</h2><div class="cards"><div>“The model runs my code.”<b>✗ False</b><small>It asks. Your program decides and runs it.</small></div><div>“You need a big framework to build agents.”<b>✗ False</b><small>This one is a plain loop. Frameworks help later.</small></div><div class=t>“The loop needs a limit.”<b>✓ True</b><small>Without one, it could repeat and spend money.</small></div></div>
+<h2>Interview corner</h2><div class="iv"><p><strong>“How does tool calling work?”</strong></p><p>“I send the model a list of tools with names, descriptions and inputs. If it needs one, it returns the tool name and arguments instead of a final answer. My code checks and runs it, adds the result to the messages and calls the model again. This repeats until it gives a final answer or reaches my step limit.”</p><details><summary>Follow-up: How do you make a model choose the right tool?</summary><p>Clear names, short descriptions that say when to use each tool, few overlapping tools, and test questions for each one.</p></details></div>
+<h2>Our CV agent so far</h2><p>Today we added tools. Our helper can now act.</p><ol class="grow"><li>Clear rules<small>System prompt</small></li><li>AI model<small>Called by API</small></li><li>Live answers<small>Streaming</small></li><li>Your files<small>Search with RAG</small></li><li class=new>Tools<small>The agent uses them, added today</small></li><li class=soon>Safety checks<small>Coming later</small></li></ol>
+<h2>Remember this</h2><p class="last">The model asks.<br>Your code runs it.<br>The loop continues, up to a limit.</p>
+<div class="next"><span class="lab">But one problem remains</span>An agent can act. So what stops it from doing something it should not?</div><nav class="pn" aria-label="Previous and next blog"><div><a href="llm-vs-agent.html"><small>← Previous</small>LLM vs AI Agent: What Is the Difference?</a></div><div><a href="guardrails.html"><small>Next →</small>Guardrails: What Your AI Should Never Do</a></div></nav>
+<p>Want to learn this with a teacher? <a href="index.html#tracks">See the weekend classes</a>.</p>
+<p>Sai Pavan Tadem</p><p><a href="blogs.html">All blogs</a></p></main>
+<footer>Questions? <a href="mailto:hello.mastaaru@gmail.com">hello.mastaaru@gmail.com</a></footer>
+</body></html>

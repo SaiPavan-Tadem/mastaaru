@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Make Your First AI Call from Code | Mastaaru</title><meta name="description" content="Send one question to an AI model from your own program."><meta name="theme-color" content="#B55A45">
+<link rel="icon" href="favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="icon-180.png">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Mastaaru"><meta property="og:title" content="Make Your First AI Call from Code"><meta property="og:description" content="Send one question to an AI model from your own program."><meta property="og:url" content="https://hello-mastaaru.netlify.app/first-ai-call"><meta property="og:image" content="https://hello-mastaaru.netlify.app/share.png"><meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="style.css"><link rel="stylesheet" href="blog.css"></head><body>
+<header><a class="brand" href="index.html" aria-label="Mastaaru"><span>Mast</span><span>aaru</span></a><a href="blogs.html">Blogs</a><a href="index.html#tracks">Join</a></header>
+<main><ol class="jm" aria-label="Learning journey"><li><i>1</i><span>Understand</span></li><li><i>2</i><span>Use well</span></li><li><i>3</i><span>Connect</span></li><li class=now aria-current=step><i>4</i><span>Set up</span></li><li><i>5</i><span>Your data</span></li><li><i>6</i><span>Agents</span></li><li><i>7</i><span>Together</span></li></ol><p class="where">Stage 4: Set up and build</p>
+<p>31 December 2026</p><h1>Make Your First AI Call from Code</h1>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="ai" viewBox="0 0 64 64"><path d="M22 6V14M32 6V14M42 6V14M22 50V58M32 50V58M42 50V58M6 22H14M6 32H14M6 42H14M50 22H58M50 32H58M50 42H58" stroke="#CDB190" stroke-width="3" stroke-linecap="round"/><rect x="12" y="12" width="40" height="40" rx="9" fill="#B55A45"/><path d="M32 19Q34 30 45 32Q34 34 32 45Q30 34 19 32Q30 30 32 19Z" fill="#FFFFFF"/></symbol><symbol id="laptop" viewBox="0 0 64 64"><rect x="11" y="11" width="42" height="31" rx="4" fill="#fff" stroke="#252525" stroke-width="2.5"/><path d="M4 50H60L56 56H8Z" fill="#CDB190" stroke="#252525" stroke-width="2.5"/><path d="M20 20L27 26L20 32M31 33H42" fill="none" stroke="#B55A45" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></symbol><symbol id="say" viewBox="0 0 64 64"><path d="M12 8H52Q58 8 58 14V38Q58 44 52 44H30L18 56V44H12Q6 44 6 38V14Q6 8 12 8Z" fill="#F5F0E1" stroke="#252525" stroke-width="2.5"/><path d="M20 27L29 35L45 18" fill="none" stroke="#764262" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></symbol></svg><div class="link"><div><b>Last time</b>You built a small page with a coding agent.</div><div><b>Today’s question</b>How does my own program ask AI a question?</div></div>
+
+<h2>The problem</h2><p>An AI coding agent helped you build. Now you want AI to be <em>inside</em> what you build.</p>
+<h2>The short answer</h2><p class="short">Your program sends one message to the AI provider’s address, with your key. It gets one message back.</p><div class="rag n3"><div><svg aria-hidden="true"><use href="#laptop"/></svg><b>ask.py</b><em>Request</em>your rules and question</div><i>→</i><div><svg aria-hidden="true"><use href="#ai"/></svg><b>AI model</b>writes the answer</div><i>→</i><div><svg aria-hidden="true"><use href="#say"/></svg><b>Response</b>comes back to ask.py</div></div>
+<h2>Step 1: Install one helper</h2><p>Our programs use Python. A free tool called <strong>uv</strong> gets Python and runs them for you. Follow only your computer’s box, then close the window and open it again.</p><div class="osbox"><h3>Windows: in PowerShell</h3><div class="type"><span class="lab">Type this, then press Enter</span><code>winget install --id=astral-sh.uv -e</code></div></div><div class="osbox"><h3>Mac: in Terminal</h3><div class="type"><span class="lab">Type this, then press Enter</span><code>curl -LsSf https://astral.sh/uv/install.sh | sh</code></div></div><p>Now check it, on both:</p><div class="type"><span class="lab">Type this, then press Enter</span><code>uv --version</code></div><div class="see"><span class="lab">You should see</span><code>uv</code> and a version number.</div>
+<h2>Step 2: Get three values</h2><p>Choose one AI provider whose guide supports the <strong>“chat completions”</strong> format. Many do. From its website, copy:</p><div class="cv"><b>Key:</b> your API key.</div><div class="cv"><b>Address:</b> the web address that ends in <code>/chat/completions</code>.</div><div class="cv"><b>Model:</b> the exact model name. Start with a small, low-cost one.</div><p>This may cost a little, so set a spending limit first.</p>
+<h2>Step 3: Save them in a private file</h2><p>Go into your folder, then make a file named <code>.env</code> and open it.</p><div class="osbox"><h3>Windows</h3><div class="type"><span class="lab">Type these one at a time</span><code>cd my-first-app
+New-Item .env
+notepad .env</code></div></div><div class="osbox"><h3>Mac</h3><div class="type"><span class="lab">Type these one at a time</span><code>cd my-first-app
+touch .env
+open -e .env</code></div></div><p>Paste these three lines, put in your own values, and save:</p><figure class="code"><figcaption>.env</figcaption><pre tabindex="0"><code>AI_KEY=paste-your-key
+AI_URL=paste-the-chat-completions-address
+AI_MODEL=paste-the-model-name</code></pre></figure><p>Do not add spaces around the <code>=</code> sign. If OpenCode ever asks to read this file, say no.</p>
+<h2>Step 4: Add the program</h2><p>Download this file and move it into your <code>my-first-app</code> folder.</p><figure class="code"><figcaption>ask.py (scroll to see all of it)</figcaption><pre tabindex="0"><code># /// script
+# dependencies = [&quot;requests&quot;]
+# ///
+import os
+import requests
+
+reply = requests.post(
+    os.environ[&quot;AI_URL&quot;],
+    headers={&quot;Authorization&quot;: &quot;Bearer &quot; + os.environ[&quot;AI_KEY&quot;]},
+    json={
+        &quot;model&quot;: os.environ[&quot;AI_MODEL&quot;],
+        &quot;messages&quot;: [
+            {&quot;role&quot;: &quot;system&quot;, &quot;content&quot;: &quot;You help a recruiter. Answer in one short sentence.&quot;},
+            {&quot;role&quot;: &quot;user&quot;, &quot;content&quot;: &quot;What is a CV?&quot;},
+        ],
+    },
+    timeout=60,
+)
+reply.raise_for_status()
+print(reply.json()[&quot;choices&quot;][0][&quot;message&quot;][&quot;content&quot;])</code></pre></figure><p><a href="files/ask.py" download>Download ask.py</a></p>
+<h2>What does each part do?</h2><div class="cv"><b>The first three lines:</b> tell uv which extra package to fetch.</div><div class="cv"><b>AI_URL and AI_KEY:</b> where to send the request, and who is asking.</div><div class="cv"><b>messages:</b> the system prompt and the user prompt.</div><div class="cv"><b>raise_for_status:</b> stops with an error if the request failed.</div><div class="cv"><b>The last line:</b> takes the text out of the reply and shows it.</div>
+<h2>Step 5: Run it</h2><div class="type"><span class="lab">Type this, then press Enter</span><code>uv run --env-file .env ask.py</code></div><div class="see"><span class="lab">You should see</span>One sentence that explains what a CV is. Your wording will be different.</div>
+<h2>If you see an error</h2><details class="ans"><summary>401</summary><p>The key is wrong. Copy it again into <code>.env</code>.</p></details><details class="ans"><summary>404</summary><p>The address or the model name is wrong. Compare both with your provider’s guide.</p></details><details class="ans"><summary>429</summary><p>Too many requests, or no credit left. Wait a minute, then check your account.</p></details><details class="ans"><summary>No such file</summary><p>You are in the wrong folder, or the file is still in Downloads.</p></details>
+<h2>What people often confuse</h2><div class="cards"><div>“The AI model is now on my computer.”<b>✗ False</b><small>It runs at the provider. Your program only sends and receives.</small></div><div>“AI remembers my last run.”<b>✗ False</b><small>By default, each request starts fresh.</small></div><div class=t>“I can change the rules in the code.”<b>✓ True</b><small>Change the system line and run it again.</small></div></div>
+<h2>Interview corner</h2><div class="iv"><p><strong>“What happens when your code calls an LLM API?”</strong></p><p>“My program sends an HTTPS request with an API key, a model name and a list of messages. The provider runs the model and returns a response with the generated text and usually the token usage. My code checks for errors, then reads the text.”</p><details><summary>Follow-up: How do you handle failures?</summary><p>I set a time limit, check the status code, and retry temporary errors such as 429 or 5xx after a growing wait. I do not retry a wrong key.</p></details><details><summary>Follow-up: How do you make it remember a conversation?</summary><p>I send the earlier messages again with each request, or use a provider feature that stores them.</p></details></div>
+<h2>Our CV agent so far</h2><p>Today we added the AI model, called from our own program.</p><ol class="grow"><li>Clear rules<small>System prompt</small></li><li class=new>AI model<small>Called by API, added today</small></li><li class=soon>Live answers<small>Coming later</small></li><li class=soon>Your files<small>Coming later</small></li><li class=soon>Tools<small>Coming later</small></li><li class=soon>Safety checks<small>Coming later</small></li></ol>
+<h2>Remember this</h2><p class="last">Send the request.<br>Get the response.<br>Read the text.</p>
+<div class="next"><span class="lab">But one problem remains</span>The program stays silent, then the whole answer appears at once. AI apps show words as they are written. How?</div><nav class="pn" aria-label="Previous and next blog"><div><a href="first-app.html"><small>← Previous</small>Your First Small App with an AI Coding Agent</a></div><div><a href="streaming.html"><small>Next →</small>Why AI Answers Appear Word by Word</a></div></nav>
+<p>Want to learn this with a teacher? <a href="index.html#tracks">See the weekend classes</a>.</p>
+<p>Sai Pavan Tadem</p><p><a href="blogs.html">All blogs</a></p></main>
+<footer>Questions? <a href="mailto:hello.mastaaru@gmail.com">hello.mastaaru@gmail.com</a></footer>
+</body></html>

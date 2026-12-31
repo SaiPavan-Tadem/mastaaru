@@ -1,0 +1,6 @@
+CV 12
+Name: Asha Kapoor
+Job: Reporting analyst
+Years of experience: 5
+Work: Built Python reports for a bank’s loan team.
+Skills: Python, SQL, Excel
